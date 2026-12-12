@@ -2,7 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import path from 'node:path';
 import { existsSync } from 'node:fs';
-import { analyzeImage, AnalyzeError } from './analyze.js';
+import { analyzeImage, AnalyzeError } from '../api/analyze.js';
 
 const app = express();
 app.use(express.json({ limit: '8mb' }));

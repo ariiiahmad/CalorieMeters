@@ -18,12 +18,14 @@ Buat key di https://aistudio.google.com/apikey lalu isi `GEMINI_API_KEY` di `.en
 - `src/` aplikasi React: dasbor harian, tambah makanan, riwayat, profil/target.
 - `src/lib/db.ts` data tersimpan lokal di IndexedDB (tanpa login).
 - `src/lib/targets.ts` target harian dari rumus Mifflin-St Jeor.
-- `server/` backend Express; `analyze.ts` memanggil Gemini dan menjaga key tetap di server.
+- `api/` fungsi serverless (Vercel); `analyze.ts` memanggil Gemini dan menjaga key tetap di server.
+- `server/` server Express untuk pengembangan lokal, memakai handler yang sama dari `api/`.
 
 Estimasi gizi dari foto hanya perkiraan dan bukan saran medis.
 
 ## Deploy dan install di HP
-Aplikasi ini PWA, jadi bisa dipasang ke layar utama HP setelah di-deploy dengan HTTPS.
-1. Di https://render.com pilih **New > Blueprint**, hubungkan repo ini. File `render.yaml` sudah menyiapkan konfigurasinya.
-2. Isi environment variable `GEMINI_API_KEY` saat diminta.
-3. Buka URL hasil deploy di HP. Android (Chrome): menu ⋮ lalu **Instal aplikasi**. iPhone (Safari): Bagikan lalu **Tambah ke Layar Utama**.
+Aplikasi ini PWA, jadi bisa dipasang ke layar utama HP setelah di-deploy dengan HTTPS. Vercel (paket Hobby) gratis dan tanpa kartu.
+1. Login di https://vercel.com dengan akun GitHub, lalu **Add New > Project** dan impor repo ini.
+2. Di **Environment Variables**, tambahkan `GEMINI_API_KEY` (dan opsional `GEMINI_MODEL`).
+3. Klik **Deploy**. Backend berjalan sebagai serverless function di folder `api/`.
+4. Buka URL hasil deploy di HP. Android (Chrome): menu ⋮ lalu **Instal aplikasi**. iPhone (Safari): Bagikan lalu **Tambah ke Layar Utama**.

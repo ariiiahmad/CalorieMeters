@@ -83,3 +83,22 @@ export async function analyzeImage(base64: string, mimeType: string) {
   });
   return { items };
 }
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+
+/** Handler serverless (Vercel): POST /api/analyze */
+export async function POST(request: Request) {
+  const body: any = await request.json().catch(() => null);
+  const { image, mimeType } = body ?? {};
+  if (typeof image !== 'string' || !/^image\/(jpeg|png|webp)$/.test(mimeType ?? '')) {
+    return json({ error: 'BAD_REQUEST', message: 'Gambar tidak valid.' }, 400);
+  }
+  try {
+    return json(await analyzeImage(image, mimeType));
+  } catch (e) {
+    if (e instanceof AnalyzeError) return json({ error: e.code, message: e.message }, e.status);
+    console.error(e);
+    return json({ error: 'INTERNAL', message: 'Terjadi kesalahan di server.' }, 500);
+  }
+}
