@@ -48,7 +48,7 @@ export async function analyzeImage(base64: string, mimeType: string) {
   if (!key) {
     throw new AnalyzeError(503, 'NO_API_KEY', 'Analisis foto belum aktif: GEMINI_API_KEY belum diatur di server.');
   }
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
   const r = await fetch(url, {
