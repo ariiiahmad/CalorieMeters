@@ -21,3 +21,9 @@ Buat key di https://aistudio.google.com/apikey lalu isi `GEMINI_API_KEY` di `.en
 - `server/` backend Express; `analyze.ts` memanggil Gemini dan menjaga key tetap di server.
 
 Estimasi gizi dari foto hanya perkiraan dan bukan saran medis.
+
+## Deploy dan install di HP
+Aplikasi ini PWA, jadi bisa dipasang ke layar utama HP setelah di-deploy dengan HTTPS.
+1. Di https://render.com pilih **New > Blueprint**, hubungkan repo ini. File `render.yaml` sudah menyiapkan konfigurasinya.
+2. Isi environment variable `GEMINI_API_KEY` saat diminta.
+3. Buka URL hasil deploy di HP. Android (Chrome): menu ⋮ lalu **Instal aplikasi**. iPhone (Safari): Bagikan lalu **Tambah ke Layar Utama**.
